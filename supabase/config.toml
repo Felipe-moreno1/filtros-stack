@@ -1,0 +1,11 @@
+# Tras: supabase link --project-ref TU_REF
+project_id = "REEMPLAZA_CON_TU_PROJECT_REF"
+
+[api]
+enabled = true
+
+[db]
+major_version = 15
+
+[storage]
+enabled = true
