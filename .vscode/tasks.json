@@ -1,0 +1,35 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Conectar: GitHub + Supabase + Vercel",
+      "type": "shell",
+      "command": "chmod +x scripts/*.sh && ./scripts/connect-stack.sh",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PATH": "/opt/homebrew/bin:/usr/local/bin:${env:PATH}"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Solo GitHub (crear repo y push)",
+      "type": "shell",
+      "command": "gh auth login -h github.com -p https -w 2>/dev/null; chmod +x scripts/push-github.sh && ./scripts/push-github.sh menu-saas-platform",
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PATH": "/opt/homebrew/bin:/usr/local/bin:${env:PATH}"
+        }
+      },
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "problemMatcher": []
+    }
+  ]
+}
