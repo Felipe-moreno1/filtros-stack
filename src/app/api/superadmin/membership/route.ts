@@ -16,7 +16,8 @@ export async function PATCH(request: NextRequest) {
     return NextResponse.json({ error: "tenantId requerido" }, { status: 400 });
   }
 
-  const { data, error } = await session.supabase
+  const supabase = session.supabase as any;
+  const { data, error } = await supabase
     .from("memberships")
     .update({
       is_active: isActive,

@@ -2,7 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/types/database";
 import type { TenantMenu, TenantSettings } from "@/types/menu";
 
-type Client = SupabaseClient<Database>;
+type Client = any;
 
 export async function fetchTenantBySlug(supabase: Client, slug: string) {
   return supabase.from("tenants").select("*").eq("slug", slug).eq("is_active", true).maybeSingle();
@@ -36,13 +36,13 @@ export async function fetchTenantMenu(supabase: Client, slug: string): Promise<T
     .eq("is_available", true)
     .in(
       "category_id",
-      categories.map((c) => c.id),
+      categories.map((c: any) => c.id),
     )
     .order("sort_order", { ascending: true });
 
-  const categoriesWithItems = categories.map((cat) => ({
+  const categoriesWithItems = categories.map((cat: any) => ({
     ...cat,
-    items: (items ?? []).filter((i) => i.category_id === cat.id),
+    items: (items ?? []).filter((i: any) => i.category_id === cat.id),
   }));
 
   return {
@@ -82,16 +82,16 @@ export async function fetchTenantMenuAdmin(
     .eq("tenant_id", tenant.id)
     .in(
       "category_id",
-      categories.map((c) => c.id),
+      categories.map((c: any) => c.id),
     )
     .order("sort_order", { ascending: true });
 
   return {
     tenant,
     settings: settings as TenantSettings | null,
-    categories: categories.map((cat) => ({
+    categories: categories.map((cat: any) => ({
       ...cat,
-      items: (items ?? []).filter((i) => i.category_id === cat.id),
+      items: (items ?? []).filter((i: any) => i.category_id === cat.id),
     })),
   };
 }

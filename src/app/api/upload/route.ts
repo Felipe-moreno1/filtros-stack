@@ -47,8 +47,7 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  const { data: tenant } = await supabase
-    .from("tenants")
+  const { data: tenant } = await (supabase.from("tenants") as any)
     .select("id, slug")
     .eq("slug", tenantSlug)
     .maybeSingle();
@@ -81,8 +80,7 @@ export async function POST(request: NextRequest) {
   const { data: publicUrl } = supabase.storage.from("menu-images").getPublicUrl(path);
 
   if (itemId) {
-    await supabase
-      .from("menu_items")
+    await (supabase.from("menu_items") as any)
       .update({ image_url: publicUrl.publicUrl, image_path: path })
       .eq("id", itemId)
       .eq("tenant_id", tenant.id);

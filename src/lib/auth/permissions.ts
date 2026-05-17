@@ -2,9 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/types/database";
 import { membershipIsActive, type Membership } from "@/types/menu";
 
-type Client = SupabaseClient<Database>;
-
-export async function getTenantAccess(supabase: Client, tenantSlug: string, userId: string) {
+export async function getTenantAccess(supabase: any, tenantSlug: string, userId: string) {
   const { data: tenant } = await supabase
     .from("tenants")
     .select("*")
@@ -38,7 +36,7 @@ export async function getTenantAccess(supabase: Client, tenantSlug: string, user
 }
 
 export async function assertCanManageTenant(
-  supabase: Client,
+  supabase: any,
   tenantId: string,
   userId: string,
 ): Promise<boolean> {
